@@ -17,12 +17,20 @@ I lead artificial intelligence at **[KinAI](https://kinai.it)**, a performance i
 ### [`spiking-reservoir-lm`](https://github.com/alfanowski/spiking-reservoir-lm) — a language model whose core is never trained
 
 ```
-UTF-8 bytes ─► embedding ─► ┌──────────────────────────────────────────┐ ─► windowed causal ─► next byte
-   (256)                    │  frozen LIF reservoir · 8,192 neurons     │      attention readout
-                            │  recurrent matrix built in tensor-train   │
-                            │  form (rank 8), never materialised        │
-                            └──────────────────────────────────────────┘
-        trained ◄──────────────────────── ~1.5M parameters in total ────────────────────────► trained
+next byte ◄── windowed causal attention readout ········ trained
+                          ▲
+             ┌────────────┴───────────────────────┐
+             │  frozen LIF reservoir              │
+             │  8,192 neurons · random wiring     │ ··· never trained
+             │  recurrent matrix in tensor-train  │ ··· never materialised
+             │  form, rank 8                      │
+             └────────────▲───────────────────────┘
+                          │
+             byte embedding (vocab 256) ················ trained
+                          ▲
+                   raw UTF-8 bytes
+
+                               ~1.5M trained parameters in total
 ```
 
 A randomly wired spiking network does the recurrence and is never touched by gradient descent; only the byte embedding and a small attention readout learn. The [paper](https://github.com/alfanowski/spiking-reservoir-lm/blob/main/PAPER.md) (~21,000 words) argues from first principles why a frozen reservoir cannot store knowledge, measures where it still earns its keep, and discloses an unresolved safety gap instead of burying it.
