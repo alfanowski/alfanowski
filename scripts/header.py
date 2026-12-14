@@ -13,16 +13,16 @@ from pathlib import Path
 
 SEED = 8192          # nod to the 8,192-neuron reservoir in spiking-reservoir-lm
 N = 72               # neurons (rows)
-T = 560              # simulation steps (columns)
+T = 470              # simulation steps (columns)
 TAU = 12.0           # membrane time constant, in steps
 V_TH = 1.0           # firing threshold
 REFRACTORY = 3       # steps
 P_CONN = 0.08        # recurrent connection probability
 W_SCALE = 0.34       # recurrent weight scale
 
-WIDTH, HEIGHT = 1280, 320
-PAD_X, PAD_Y = 0, 34
-TEXT_ZONE = 0.64     # fraction of the width where spikes fade out under the title
+WIDTH, HEIGHT = 1000, 270
+PAD_X, PAD_Y = 0, 22
+TEXT_ZONE = 0.66     # fraction of the width where spikes fade out under the title
 
 
 def simulate() -> list[list[int]]:
@@ -98,11 +98,11 @@ def render(raster: list[list[int]], *, dark: bool) -> str:
 {paths}
 </g>
 <g font-family="{sans}">
-  <text x="56" y="150" fill="{ink}" font-size="54" font-weight="600" letter-spacing="-1.2">Andrea Alfano</text>
-  <text x="58" y="190" fill="{muted}" font-size="19" letter-spacing="0.2">Chief Artificial Intelligence Officer · <tspan fill="{accent}">KinAI</tspan></text>
+  <text x="40" y="128" fill="{ink}" font-size="58" font-weight="600" letter-spacing="-1.4">Andrea Alfano</text>
+  <text x="43" y="170" fill="{muted}" font-size="22" letter-spacing="0.1">Chief Artificial Intelligence Officer · <tspan fill="{accent}">KinAI</tspan></text>
 </g>
-<g font-family="{mono}" font-size="12" fill="{muted}" letter-spacing="0.6">
-  <text x="58" y="256">{N} LIF neurons · {T} steps · {total:,} spikes · seed {SEED}</text>
+<g font-family="{mono}" font-size="14" fill="{muted}" letter-spacing="0.4">
+  <text x="43" y="226">{N} LIF neurons · {T} steps · {total:,} spikes · seed {SEED}</text>
 </g>
 </svg>
 """

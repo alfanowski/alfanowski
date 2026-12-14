@@ -17,12 +17,20 @@ I lead artificial intelligence at **[KinAI](https://kinai.it)**, a performance i
 ### [`spiking-reservoir-lm`](https://github.com/alfanowski/spiking-reservoir-lm) — a language model whose core is never trained
 
 ```
-UTF-8 bytes ─► embedding ─► ┌──────────────────────────────────────────┐ ─► windowed causal ─► next byte
-   (256)                    │  frozen LIF reservoir · 8,192 neurons     │      attention readout
-                            │  recurrent matrix built in tensor-train   │
-                            │  form (rank 8), never materialised        │
-                            └──────────────────────────────────────────┘
-        trained ◄──────────────────────── ~1.5M parameters in total ────────────────────────► trained
+next byte ◄── windowed causal attention readout ········ trained
+                          ▲
+             ┌────────────┴───────────────────────┐
+             │  frozen LIF reservoir              │
+             │  8,192 neurons · random wiring     │ ··· never trained
+             │  recurrent matrix in tensor-train  │ ··· never materialised
+             │  form, rank 8                      │
+             └────────────▲───────────────────────┘
+                          │
+             byte embedding (vocab 256) ················ trained
+                          ▲
+                   raw UTF-8 bytes
+
+                               ~1.5M trained parameters in total
 ```
 
 A randomly wired spiking network does the recurrence and is never touched by gradient descent; only the byte embedding and a small attention readout learn. The [paper](https://github.com/alfanowski/spiking-reservoir-lm/blob/main/PAPER.md) (~21,000 words) argues from first principles why a frozen reservoir cannot store knowledge, measures where it still earns its keep, and discloses an unresolved safety gap instead of burying it.
@@ -39,7 +47,7 @@ The reservoir core reused unmodified as a reinforcement-learning agent for *Supe
 
 ## Building
 
-| | What it is | Built with | State |
+| Project | What it is | Built with | State |
 |---|---|---|---|
 | **[SwissBunker](https://github.com/alfanowski/swissbunker)** | Humanity's public-domain knowledge on one external disk: Wikipedia, books, manuals, maps. Hybrid retrieval plus an LLM that runs in the host computer's browser over WebGPU. Nothing is installed on the machine, nothing is left behind. | Rust · WASM · WebGPU · SQLite | end-to-end working |
 | **[AlfaCode](https://github.com/alfanowski/AlfaCode)** | Starts the real, unmodified Claude Code CLI and hands it more models through a local relay: Google AI Studio, OpenCode Zen and compatible APIs, inside its own `/model` picker. | TypeScript · Node.js | alpha · MIT |
@@ -61,12 +69,10 @@ The reservoir core reused unmodified as a reinforcement-learning agent for *Supe
 
 ## Toolbox
 
-| | |
-|---|---|
-| **Models** | PyTorch · snnTorch · spiking networks · reservoir computing · tensor networks · reinforcement learning |
-| **Systems** | Python · TypeScript · Rust · PostgreSQL · Docker · Linux |
-| **Web** | Next.js · React · Tailwind CSS |
-| **Agents** | Claude Code · Agent Skills · multi-provider LLM tooling |
+**Models** &nbsp; PyTorch · snnTorch · spiking networks · reservoir computing · tensor networks · reinforcement learning<br>
+**Systems** &nbsp; Python · TypeScript · Rust · PostgreSQL · Docker · Linux<br>
+**Web** &nbsp; Next.js · React · Tailwind CSS<br>
+**Agents** &nbsp; Claude Code · Agent Skills · multi-provider LLM tooling
 
 <br>
 
